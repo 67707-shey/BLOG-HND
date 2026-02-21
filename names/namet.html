@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        background: white;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      body.dark {
+        background: black;
+      }
+    </style>
+  </head>
+  <body>
+    <button id="ClickMe">click me</button>
+
+    <script>
+      function toggleTheme() {
+        document.body.classList.toggle("dark");
+      }
+      function addThemeToggleListener() {
+        const toggleBtn = document.getElementById("ClickMe");
+        toggleBtn.addEventListener("click", toggleTheme);
+      }
+
+      document.addEventListener("DOMContentLoaded", addThemeToggleListener);
+    </script>
+  </body>
+</html>

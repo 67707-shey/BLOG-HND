@@ -4,15 +4,16 @@
   box-sizing: border-box;
   text-decoration: none;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  list-style: none;
+  /* list-style: none; */
 }
 
 :root {
-  --primary-color: #ffffff69;
+  --primary-color: #ffffff5a;
   --secondary-color: #6c757d;
   --background-color: #f3f3f3;
   --text-color: #212529;
   --border-color: #dee2e6;
+  
   --contach-gradient: linear-gradient(135deg, #d2d3d218 0%, #87868991 100%);
   --gradient-color: linear-gradient(90deg, #0dfd29 0%, #fd250de2 100%);
   --border-radius: 15px;
@@ -29,6 +30,11 @@ html {
 
 body {
   background: var(--background-color);
+}
+main{
+  justify-content: center;
+  flex-direction: column;
+  gap: 2rem;
 }
 
 .flex {
@@ -48,28 +54,33 @@ header.head {
   z-index: 1000;
   justify-content: space-around;
   margin-bottom: 10px;
+  width: 100%;
   /* border-radius: 50px; */
 }
 
-h1.nav-logo {
-  color: var(--background-color);
-  text-shadow: 2px 3px 4px #6c757d;
+#green{
+  color: green;
+  text-shadow: 2px 4px 4px solid;
 }
-
-.nav-logo #colorful {
-  color: var(--gradient-color);
+#red{
+  color: red;
+  text-shadow: 2px 4px 4px solid;
+}
+#yellow{
+  color: yellow;
 }
 
 sub {
-  color: rgb(210, 197, 6);
-  text-shadow: 2px 4px 4px solid;
-  font-family: Georgia, "Times New Roman", Times, serif;
+  color: rgb(81, 81, 78);
+  font-size: medium;
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .navbar-links ul {
   display: flex;
   align-items: center;
   gap: 20px;
+  list-style-type: none;
 }
 
 .navbar-links ul li a {
@@ -90,7 +101,7 @@ sub {
 button.cta-btn {
   position: relative;
   padding: 10px 20px;
-  background: var(--secondary-color);
+  background: green;
   border: none;
   border-radius: 30px;
   color: white;
@@ -99,19 +110,23 @@ button.cta-btn {
 
 button.cta-btn:hover {
   /* box-shadow: 2px 2px 4px black; */
-  border: 2px solid black;
-  color: #212529;
+  border: 2px solid green;
+  color: green;
   background: rgba(255, 255, 255, 0);
-  transform: scale(1.1);
+  /* transform: scale(1.1); */
 }
 
 .hero {
   background: url(../img/Beautiful-Nature.jpg);
-  height: 90vh;
+  min-height: 90vh;
+  width: 100%;
   margin: 0;
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
+}
+section{
+  width: 100%;
 }
 
 section .hero-content {
@@ -244,7 +259,8 @@ section .hero-content {
 }
 
 .features {
-  height: 80vh;
+  min-height: 80vh;
+  /* padding-bottom: 3rem; */
   align-items: center;
   /* background: red; */
   transition: var(--transition-duration);
@@ -260,6 +276,7 @@ section .hero-content {
   gap: 30px;
   justify-content: center;
   align-items: center;
+  flex-wrap: wrap;
   /* background: red; */
   padding: 20px;
 }
@@ -296,6 +313,7 @@ section.contact {
   padding: 90px 0 90px 0;
   margin: 0;
   transition: var(--transition-duration);
+  box-shadow: inset 0px 0px 2000px #4a4949, inset 0px 0px 2000px #090909, inset 0px 0px 2000px #1a1919;
 }
 
 .contact-text {
@@ -357,8 +375,6 @@ section.contact {
 .form form input:focus,
 .form form textarea:focus {
   outline-color: rgb(0, 176, 0);
-  border: 2px solid var(--gradient-color);
-  box-shadow: 0 0 5px var(--gradient-color);
   transition: var(--transition-duration);
 }
 
@@ -380,11 +396,217 @@ section.contact {
 }
 
 footer {
-  background: var(--secondary-color);
+  background: var(--text-color);
   padding: 20px;
   text-align: center;
   box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
   margin-top: 20px;
   color: white;
   height: 10vh;
+  margin-top: 2rem;
+}
+
+#small{
+  color:grey;
+  margin-bottom: 10px;
+}
+
+
+/* Tablets and Medium Screens */
+@media screen and (max-width: 1024px) {
+  .hero-content h1 {
+    font-size: 3em;
+  }
+
+  .hero-text {
+    font-size: 1.2em;
+  }
+
+  section .hero-content {
+    padding: 150px 20px;
+  }
+
+  .about {
+    flex-direction: column;
+  }
+
+  .about .writeup h1 {
+    font-size: 2.8em;
+  }
+
+  .contact-text,
+  .form {
+    width: 45vw;
+  }
+
+  .contact-text p {
+    padding: 20px;
+  }
+
+}
+
+/* Mobile Devices */
+@media screen and (max-width: 768px) {
+  .navbar.flex {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .navbar-links ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  header.head {
+    padding: 15px 10px;
+  }
+
+  .hero {
+    height: 70vh;
+  }
+
+  section .hero-content {
+    padding: 80px 20px;
+  }
+
+  .hero-content h1 {
+    font-size: 2em;
+  }
+
+  .hero-text {
+    font-size: 1em;
+  }
+
+  .about {
+    flex-direction: column;
+    padding: 20px 15px;
+  }
+
+  .about .writeup h1 {
+    font-size: 2em;
+  }
+
+  .about .writeup p {
+    font-size: 1em;
+    max-width: 100%;
+  }
+
+  .image {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .gallery-1,
+  .gallery-2 {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .pic a img {
+    width: 100%;
+    max-width: 350px;
+  }
+
+  #image,
+  #image2 {
+    width: 100%;
+    height: auto;
+  }
+
+  .features {
+    height: auto;
+    padding: 20px 10px;
+  }
+
+  #features-heading {
+    font-size: 1.8em;
+  }
+
+  .feature-cards {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .card, .cards {
+    width: 90%;
+    max-width: 350px;
+    height: auto;
+    min-height: auto;
+  }
+
+  section.contact {
+    flex-direction: column;
+    padding: 40px 15px;
+    gap: 30px;
+  }
+
+  .contact-text,
+  .form {
+    width: 90%;
+  }
+
+  .contact-text h2 {
+    font-size: 2em;
+  }
+
+  .contact-text p {
+    font-size: 1em;
+    padding: 20px;
+  }
+
+  footer {
+    font-size: 0.9em;
+    height: auto;
+    padding: 15px;
+  }
+}
+
+/* Small Mobile Devices */
+@media screen and (max-width: 480px) {
+  .hero-content h1 {
+    font-size: 1.5em;
+  }
+
+  .hero-text {
+    font-size: 0.9em;
+  }
+
+  section .hero-content {
+    padding: 60px 15px;
+  }
+
+  .btn {
+    padding: 8px 16px;
+    font-size: 0.9em;
+  }
+
+  .about .writeup h1 {
+    font-size: 1.5em;
+  }
+
+  .about .writeup p {
+    font-size: 0.9em;
+  }
+
+  .navbar-links ul li a {
+    font-size: 0.9em;
+    padding: 6px 10px;
+  }
+
+  #features-heading {
+    font-size: 1.5em;
+  }
+
+  .card {
+    width: 95%;
+  }
+
+  .contact-text h2 {
+    font-size: 1.5em;
+  }
+
+  .contact-text p {
+    font-size: 0.9em;
+    padding: 10px;
+  }
 }

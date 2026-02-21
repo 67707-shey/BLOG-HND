@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="assets/css/style.css" />
   </head>
   <body>
-    <main>
+    <main class="flex">
       <section class="hero" id="home">
         <div class="hero-content">
           <h1>Discover the Beauty of Cameroon</h1>
@@ -23,12 +23,19 @@
           <a href="#" class="btn">Read Our Latest Posts</a>
         </div>
       </section>
+      
       <header class="head">
         <nav class="navbar flex">
           <div class="logo">
             <h1 class="nav-logo">
-              <span id="colorful">237</span><sub>blog</sub>
+              <span id="green">2</span>
+              <span id="red">3</span>
+              <span id="yellow">7</span>
+              <!-- <sub>blog</sub> -->
             </h1>
+
+              
+            
           </div>
           <div class="navbar-links">
             <ul class="nav-links flex">
@@ -39,11 +46,6 @@
             </ul>
           </div>
 
-          <!-- <div>
-            <a href="#explore">
-              <button class="cta-btn">Explore</button>
-            </a>
-          </div> -->
         </nav>
       </header>
 
@@ -118,28 +120,28 @@
         </div>
       </section>
 
-      <section class="features" id="features">
+      <section class="features " id="features">
         <h1 id="features-heading">➕Features</h1>
         <div class="feature-cards flex">
-          <a href="pages/Nature/nature_main.html">
-          <div class="card">
-            <div class="card-image">
-              <img
-                src="assets/img/SouthWest-Buea_mountain.jpg"
-                alt="Natural Insights"
-              />
+          <a href="pages/Nature/nature.html">
+            <div class="card">
+              <div class="card-image">
+                <img
+                  src="assets/img/SouthWest-Buea_mountain.jpg"
+                  alt="Natural Insights"
+                />
+              </div>
+              <div>
+                <h3>Natural Insights</h3>
+                <p class="card-paragraph">
+                  Dive deep into Cameroon's diverse ecosystems and wildlife. Where
+                  nature tells its story.
+                </p>
+              </div>
             </div>
-            <div>
-              <h3>Natural Insights</h3>
-              <p class="card-paragraph">
-                Dive deep into Cameroon's diverse ecosystems and wildlife. Where
-                nature tells its story.
-              </p>
-            </div>
-          </div>
-        </a>
+          </a>
 
-        <a href="pages/Food/food_main.html" target="_blank">
+        <a href="pages/Food/food.html">
           <div class="card">
             <div class="card-image">
               <img
@@ -157,7 +159,7 @@
           </div>
         </a>
 
-        <a href="pages/Culture/culture_main.html">
+        <a href="pages/Culture/culture.html">
           <div class="card">
             <div class="card-image">
               <img
@@ -225,5 +227,18 @@
     <footer>
       <p>&copy; 2024 273 Blog. All rights reserved.</p>
     </footer>
+
+
+    <script>
+      function toggleTheme() {
+        document.body.classList.toggle("dark");
+      }
+      function addThemeToggleListener() {
+        const toggleBtn = document.getElementById("ClickMe");
+        toggleBtn.addEventListener("click", toggleTheme);
+      }
+
+      document.addEventListener("DOMContentLoaded", addThemeToggleListener);
+    </script>
   </body>
 </html>
